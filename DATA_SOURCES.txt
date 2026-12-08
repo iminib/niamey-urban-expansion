@@ -1,0 +1,11 @@
+Niamey, Niger — preliminary web map
+
+Land cover 2017 and 2024: Impact Observatory / Esri annual land cover. Clipped to a study window and rendered as PNGs for display. CC BY 4.0 (as confirmed in the project data check).
+https://docs.planet.com/data/public-data/other-datasets/impact-observatory-lulc-map/
+https://creativecommons.org/licenses/by/4.0/
+
+OpenStreetMap contributors: mapped education and healthcare facilities and green spaces. ODbL 1.0. Public derivative retains selected attributes only; counts are mapped features, not unique or verified operational facilities.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The public copy is for visualisation, not analysis. Preserve the original qgis2web export for Local Update; regenerate a public copy after updates.

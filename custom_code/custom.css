@@ -1,0 +1,13 @@
+/* Public presentation adjustments for the Day 8 export. */
+body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; }
+#project-header { flex: 0 0 auto; padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd; }
+#project-header h1 { margin: 0; font-size: clamp(17px, 2.2vw, 24px); line-height: 1.25; color: #202c35; }
+#project-header p { margin: 5px 0 0; font-size: 12px; color: #48545d; line-height: 1.4; }
+#map { flex: 1 1 auto; min-height: 0; height: auto; }
+.public-legend { background: rgba(255,255,255,.96); color: #202c35; padding: 9px 12px; border-radius: 5px; box-shadow: 0 1px 7px #0003; max-width: 220px; font: 12px/1.5 system-ui, sans-serif; }
+.public-legend summary { font-weight: 650; cursor: pointer; }
+.public-legend .swatch { display: inline-block; width: 13px; height: 11px; margin-right: 6px; border: 1px solid #0003; vertical-align: -1px; }
+.public-legend p { margin: 5px 0; }
+.leaflet-control-attribution { white-space: normal; max-width: 95vw; }
+.leaflet-popup-content th { text-align: left; padding-right: 10px; vertical-align: top; }
+@media (max-width: 600px) { #project-header { padding: 9px 12px; } .public-legend { font-size: 11px; max-width: 170px; } }
