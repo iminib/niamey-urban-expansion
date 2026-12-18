@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,width=device-width">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="css/leaflet.css">
@@ -20,16 +20,171 @@
             padding: 0;
             margin: 0;
         }
+
+        .project-heading, .project-message-panel {
+            box-sizing: border-box;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.96);
+            color: #222;
+            border-radius: 5px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.22);
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-wrap: break-word;
+        }
+        .project-heading {
+            max-width: calc(100vw - 85px);
+        }
+        .project-heading h2 {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.25;
+            white-space: normal;
+        }
+        .project-message-panel {
+            width: 400px;
+            max-width: calc(100vw - 30px);
+            max-height: 32vh;
+            overflow-y: auto;
+        }
+        .project-message-panel .project-message {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+            white-space: normal;
+        }
+        @media (max-width: 600px) {
+            .project-heading, .project-message-panel { padding: 8px 10px; }
+            .project-heading h2 { font-size: 15px; }
+            .project-message-panel .project-message { font-size: 12px; }
+            .project-message-panel { max-width: calc(100vw - 30px); max-height: 28vh; }
+            .leaflet-bottom.leaflet-left { bottom: 32px; }
+        }
+
+        .methodology-button {
+            background: #fff;
+            color: #222;
+            border: 1px solid #b6b6b6;
+            border-radius: 5px;
+            padding: 8px 11px;
+            font: 600 13px/1.3 Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 1px 8px rgba(0,0,0,.18);
+        }
+        .methodology-button:hover { background: #f0f0f0; }
+        #methodology-dialog {
+            box-sizing: border-box;
+            width: 600px;
+            max-width: calc(100vw - 32px);
+            max-height: 85vh;
+            overflow: auto;
+            padding: 22px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 8px 35px rgba(0,0,0,.3);
+            color: #222;
+            background: #fff;
+            font: 14px/1.5 Arial, Helvetica, sans-serif;
+        }
+        #methodology-dialog::backdrop { background: rgba(0,0,0,.35); }
+        #methodology-dialog h2 { font-size: 20px; margin: 0 0 12px; }
+        #methodology-dialog h3 { font-size: 15px; margin: 18px 0 5px; }
+        #methodology-dialog p { margin: 0 0 10px; }
+        #methodology-dialog ul { padding-left: 20px; margin: 6px 0 12px; }
+        #methodology-dialog li { margin-bottom: 5px; }
+        #methodology-dialog a { color: #2166ac; }
+        #methodology-dialog .methodology-close {
+            float: right; margin: 0 0 6px 10px; border: 1px solid #bbb;
+            border-radius: 4px; padding: 6px 10px; background: #fff; cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .leaflet-bottom.leaflet-left { bottom: 76px; }
+            #methodology-dialog { padding: 16px; }
+        }
+        .project-heading .cartographer-credit {
+            margin: 5px 0 0;
+            font-size: 11px;
+            line-height: 1.35;
+            color: #444;
+        }
+        .leaflet-control-scale-line {
+            background: rgba(255,255,255,.92);
+            color: #222;
+            border-color: #444;
+            text-shadow: none;
+        }
+
+        /* Layer selector: separate layer headings from their legends. */
+        .leaflet-control-layers-expanded {
+            box-sizing: border-box;
+            width: 330px;
+            max-width: calc(100vw - 24px);
+            padding: 10px 12px !important;
+        }
+        .leaflet-control-layers-expanded .leaflet-control-layers-list {
+            width: 100%;
+            max-height: 72vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            font: 13px/1.4 Arial, Helvetica, sans-serif;
+        }
+        .leaflet-control-layers .leaflet-layerstree-header {
+            padding: 8px 0;
+            border-bottom: 1px solid #dedede;
+        }
+        .leaflet-control-layers .leaflet-layerstree-header label {
+            white-space: normal;
+            max-width: 100%;
+        }
+        .map-layer-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #222;
+            overflow-wrap: anywhere;
+        }
+        .map-layer-legend {
+            margin: 5px 0 0 19px;
+            border-collapse: separate;
+            border-spacing: 0 3px;
+            font: 12px/1.35 Arial, Helvetica, sans-serif;
+            color: #555;
+            max-width: calc(100% - 19px);
+        }
+        .map-layer-legend td { padding: 1px 5px 1px 0; vertical-align: middle; }
+        .map-layer-legend td:first-child { width: 20px; }
+        .map-layer-legend img { vertical-align: middle; }
+        @media (max-width: 600px) {
+            .leaflet-control-layers-expanded { width: 290px; }
+            .leaflet-control-layers-expanded .leaflet-control-layers-list { max-height: 55vh; }
+        }
         </style>
-        <title>Urban expansion and basic services in Niamey, Niger (2017–2024)</title>
+        <title>Northern and eastern Niamey emerge as priorities for basic service investment</title>
     </head>
     <body>
-        <header id="project-header"><h1>Urban expansion and basic services in Niamey, Niger (2017–2024)</h1><p>Preliminary map · Next Move Challenge 2026 · Mapped facilities and green spaces; service coverage and investment priorities have not yet been assessed.</p></header>
         <div id="map">
         </div>
+
+        <dialog id="methodology-dialog" aria-labelledby="methodology-title">
+            <form method="dialog"><button type="submit" class="methodology-close" autofocus>Close</button></form>
+            <h2 id="methodology-title">Methodology and data sources</h2>
+            <h3>Study area and period</h3>
+            <p>Built-up change is assessed between 2017 and 2024 within a fixed 832 km² analytical window around Niamey. The window is divided into 832 grid cells of 1 km × 1 km. It differs from the official administrative boundary.</p>
+            <h3>Service proximity and priority score</h3>
+            <p>Newly built-up land is identified from 10 m land-cover pixels. Straight-line distances from the centres of newly built-up pixels to the nearest eligible education and healthcare facilities are assessed against thresholds of 1,000 m and 2,000 m, respectively. Permit-restricted facilities were excluded.</p>
+            <p>The priority score multiplies the percentage of the cell that became built-up by the mean of the education and healthcare gap shares of that new built-up area (50% weight each, expressed as fractions). Higher scores indicate greater expansion combined with larger mapped service gaps. The 365 cells with expansion are ranked, with equal scores retaining tied ranks. The 467 cells without expansion are not assessed.</p>
+            <p>Mapped green-space coverage measures the share of each cell occupied by mapped parks and gardens, as a complementary indicator. It is not part of the priority score.</p>
+            <h3>Data sources</h3>
+            <ul>
+                <li>Land cover (2017 and 2024) | Impact Observatory, Microsoft and Esri, Sentinel-2 10 m annual land use/land cover. <a href="https://registry.opendata.aws/io-lulc/" target="_blank" rel="noopener noreferrer">Dataset and licence (CC BY 4.0)</a>.</li>
+                <li>Education, healthcare, parks and gardens | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, extracted in December 2026 using Overpass Turbo. Open Database License (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>).</li>
+            </ul>
+            <h3>Interpretation and limitations</h3>
+            <p>This map supports preliminary field assessment. Straight-line proximity does not measure travel routes, travel time, facility capacity, affordability or population demand. OpenStreetMap coverage, service availability and actual public access may be incomplete. The facility inventory reflects mapping in December 2026 rather than 2024. Mapped parks and gardens do not represent all vegetation or guarantee public access.</p>
+        </dialog>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/leaflet-svg-shape-markers.min.js"></script>
         <script src="js/leaflet.rotatedMarker.js"></script>
         <script src="js/leaflet.pattern.js"></script>
         <script src="js/leaflet-hash.js"></script>
@@ -39,26 +194,12 @@
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
         <script src="js/leaflet-measure.js"></script>
-        <script src="data/Greenspaces_2.js"></script>
-        <script src="data/Basicservicespolygons_3.js"></script>
-        <script src="data/Basicservicespoints_4.js"></script>
+        <script src="data/Urbanexpansion20172024_1.js"></script>
+        <script src="data/Educationandhealthcarecoveragegaps_2.js"></script>
+        <script src="data/Mappedgreenspacecoverage_3.js"></script>
+        <script src="data/Basicserviceinvestmentpriorities_4.js"></script>
+        <script src="data/Educationandhealthcarefacilities_5.js"></script>
         <script>
-
-        function publicPopup(feature, fields) {
-            var table = document.createElement('table');
-            fields.forEach(function(pair) {
-                var value = feature.properties[pair[0]];
-                if (value === null || value === undefined || value === '') return;
-                var row = table.insertRow();
-                var heading = document.createElement('th');
-                heading.scope = 'row';
-                heading.textContent = pair[1];
-                row.appendChild(heading);
-                row.insertCell().textContent = String(value);
-            });
-            return table.outerHTML;
-        }
-
         var highlightLayer;
         function highlightFeature(e) {
             highlightLayer = e.target;
@@ -79,6 +220,14 @@
         })
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        const popupNumberFormatter = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
+        function formatPopupNumber(value) {
+            if (value === null || value === undefined || value === '') return '';
+            if (typeof value !== 'number' || !Number.isFinite(value)) return '';
+            if (value > 0 && value < 0.005) return '&lt;0.01';
+            if (value < 0 && value > -0.005) return '&gt;-0.01';
+            return popupNumberFormatter.format(value);
+        }
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -152,6 +301,34 @@
                 popup._contentNode.classList.remove('media');
             }
         }
+        var title = new L.Control({'position':'topleft'});
+        title.onAdd = function (map) {
+            this._div = L.DomUtil.create('div', 'project-heading');
+            L.DomEvent.disableClickPropagation(this._div);
+            L.DomEvent.disableScrollPropagation(this._div);
+            this.update();
+            return this._div;
+        };
+        title.update = function () {
+            this._div.innerHTML = '<h2>Northern and eastern Niamey emerge as priorities for basic service investment</h2><p class="cartographer-credit">Cartography by Badarou Imini &middot; 17 December 2026</p>';
+        };
+        title.addTo(map);
+        var mainMessage = new L.Control({'position':'bottomleft'});
+        mainMessage.onAdd = function (map) {
+            this._div = L.DomUtil.create('div', 'project-message-panel');
+            L.DomEvent.disableClickPropagation(this._div);
+            L.DomEvent.disableScrollPropagation(this._div);
+            this._div.innerHTML = '<p class="project-message">Urban development partners may want to pay attention to education and healthcare facilities in Niamey\'s expanding northern periphery, particularly around Bangou-Tondibia and Goudal Gorou, beyond Tchangarey II, followed by the eastern periphery around Saga Gorou 1 and Saga Gorou 2.</p>';
+            return this._div;
+        };
+        L.control.scale({
+            position: 'bottomleft',
+            metric: true,
+            imperial: false,
+            maxWidth: 120,
+            updateWhenIdle: false
+        }).addTo(map);
+        mainMessage.addTo(map);
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
@@ -171,24 +348,21 @@
                 map.fitBounds(bounds_group.getBounds());
             }
         }
-        map.createPane('pane_Niamey_LandCover_2017_0');
-        map.getPane('pane_Niamey_LandCover_2017_0').style.zIndex = 400;
-        var img_Niamey_LandCover_2017_0 = 'data/Niamey_LandCover_2017_0.png';
-        var img_bounds_Niamey_LandCover_2017_0 = [[13.403569094273825,1.9645224782986968],[13.63968847326027,2.261077144582782]];
-        var layer_Niamey_LandCover_2017_0 = new L.imageOverlay(img_Niamey_LandCover_2017_0,
-                                              img_bounds_Niamey_LandCover_2017_0,
-                                              {pane: 'pane_Niamey_LandCover_2017_0'});
-        bounds_group.addLayer(layer_Niamey_LandCover_2017_0);
-        map.createPane('pane_Niamey_LandCover_2024_1');
-        map.getPane('pane_Niamey_LandCover_2024_1').style.zIndex = 401;
-        var img_Niamey_LandCover_2024_1 = 'data/Niamey_LandCover_2024_1.png';
-        var img_bounds_Niamey_LandCover_2024_1 = [[13.403569094273825,1.9645224782986968],[13.63968847326027,2.261077144582782]];
-        var layer_Niamey_LandCover_2024_1 = new L.imageOverlay(img_Niamey_LandCover_2024_1,
-                                              img_bounds_Niamey_LandCover_2024_1,
-                                              {pane: 'pane_Niamey_LandCover_2024_1'});
-        bounds_group.addLayer(layer_Niamey_LandCover_2024_1);
-        map.addLayer(layer_Niamey_LandCover_2024_1);
-        function pop_Greenspaces_2(feature, layer) {
+        map.createPane('pane_OpenStreetMap_0');
+        map.getPane('pane_OpenStreetMap_0').style.zIndex = 400;
+        var layer_OpenStreetMap_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OpenStreetMap_0',
+            opacity: 1.0,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+            referrerPolicy: 'strict-origin-when-cross-origin',
+            minZoom: 10,
+            maxZoom: 18,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
+        });
+        layer_OpenStreetMap_0;
+        map.addLayer(layer_OpenStreetMap_0);
+        function pop_Urbanexpansion20172024_1(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     for (var i in e.target._eventParents) {
@@ -199,7 +373,44 @@
                 },
                 mouseover: highlightFeature,
             });
-            var popupContent = publicPopup(feature, [["name", "Name"], ["leisure", "Type"], ["access", "Access"], ["@id", "OSM ID"]]);
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Grid cell ID</th>\
+                        <td>' + (feature.properties['grid_id'] !== null ? autolinker.link(String(feature.properties['grid_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Grid cell area (ha)</th>\
+                        <td class="visible-with-data" id="area_ha">' + (feature.properties['area_ha'] !== null ? formatPopupNumber(feature.properties['area_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Stable built-up area (ha)</th>\
+                        <td class="visible-with-data" id="stable_ha">' + (feature.properties['stable_ha'] !== null ? formatPopupNumber(feature.properties['stable_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Newly built-up area (ha)</th>\
+                        <td class="visible-with-data" id="new_ha">' + (feature.properties['new_ha'] !== null ? formatPopupNumber(feature.properties['new_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Built-up area loss (ha)</th>\
+                        <td class="visible-with-data" id="loss_ha">' + (feature.properties['loss_ha'] !== null ? formatPopupNumber(feature.properties['loss_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Built-up area in 2017 (ha)</th>\
+                        <td class="visible-with-data" id="built17_ha">' + (feature.properties['built17_ha'] !== null ? formatPopupNumber(feature.properties['built17_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Built-up area in 2024 (ha)</th>\
+                        <td class="visible-with-data" id="built24_ha">' + (feature.properties['built24_ha'] !== null ? formatPopupNumber(feature.properties['built24_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Net built-up change (ha)</th>\
+                        <td class="visible-with-data" id="net_ha">' + (feature.properties['net_ha'] !== null ? formatPopupNumber(feature.properties['net_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Newly built-up area (%)</th>\
+                        <td class="visible-with-data" id="new_pct">' + (feature.properties['new_pct'] !== null ? formatPopupNumber(feature.properties['new_pct']) : '') + '</td>\
+                    </tr>\
+                </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
 				addClassToPopupIfMedia(content, e.popup);
@@ -207,9 +418,10 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Greenspaces_2_0() {
-            return {
-                pane: 'pane_Greenspaces_2',
+        function style_Urbanexpansion20172024_1_0(feature) {
+            if (feature.properties['new_ha'] >= 0.000000 && feature.properties['new_ha'] <= 20.000000 ) {
+                return {
+                pane: 'pane_Urbanexpansion20172024_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -218,46 +430,13 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(114,155,111,1.0)',
+                fillColor: 'rgba(254,240,217,1.0)',
                 interactive: true,
             }
-        }
-        map.createPane('pane_Greenspaces_2');
-        map.getPane('pane_Greenspaces_2').style.zIndex = 402;
-        map.getPane('pane_Greenspaces_2').style['mix-blend-mode'] = 'normal';
-        var layer_Greenspaces_2 = new L.geoJson(json_Greenspaces_2, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Greenspaces_2',
-            layerName: 'layer_Greenspaces_2',
-            pane: 'pane_Greenspaces_2',
-            onEachFeature: pop_Greenspaces_2,
-            style: style_Greenspaces_2_0,
-        });
-        bounds_group.addLayer(layer_Greenspaces_2);
-        map.addLayer(layer_Greenspaces_2);
-        function pop_Basicservicespolygons_3(feature, layer) {
-            layer.on({
-                mouseout: function(e) {
-                    for (var i in e.target._eventParents) {
-                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
-                            e.target._eventParents[i].resetStyle(e.target);
-                        }
-                    }
-                },
-                mouseover: highlightFeature,
-            });
-            var popupContent = publicPopup(feature, [["name", "Name"], ["amenity", "Type"], ["operator:type", "Operator type"], ["@id", "OSM ID"]]);
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Basicservicespolygons_3_0() {
-            return {
-                pane: 'pane_Basicservicespolygons_3',
+            }
+            if (feature.properties['new_ha'] >= 20.000000 && feature.properties['new_ha'] <= 40.000000 ) {
+                return {
+                pane: 'pane_Urbanexpansion20172024_1',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -266,25 +445,70 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(152,125,183,1.0)',
+                fillColor: 'rgba(253,204,138,1.0)',
                 interactive: true,
             }
+            }
+            if (feature.properties['new_ha'] >= 40.000000 && feature.properties['new_ha'] <= 60.000000 ) {
+                return {
+                pane: 'pane_Urbanexpansion20172024_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(252,141,89,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['new_ha'] >= 60.000000 && feature.properties['new_ha'] <= 80.000000 ) {
+                return {
+                pane: 'pane_Urbanexpansion20172024_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(227,74,51,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['new_ha'] >= 80.000000 && feature.properties['new_ha'] <= 100.000000 ) {
+                return {
+                pane: 'pane_Urbanexpansion20172024_1',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(179,0,0,1.0)',
+                interactive: true,
+            }
+            }
         }
-        map.createPane('pane_Basicservicespolygons_3');
-        map.getPane('pane_Basicservicespolygons_3').style.zIndex = 403;
-        map.getPane('pane_Basicservicespolygons_3').style['mix-blend-mode'] = 'normal';
-        var layer_Basicservicespolygons_3 = new L.geoJson(json_Basicservicespolygons_3, {
+        map.createPane('pane_Urbanexpansion20172024_1');
+        map.getPane('pane_Urbanexpansion20172024_1').style.zIndex = 401;
+        map.getPane('pane_Urbanexpansion20172024_1').style['mix-blend-mode'] = 'normal';
+        var layer_Urbanexpansion20172024_1 = new L.geoJson(json_Urbanexpansion20172024_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Basicservicespolygons_3',
-            layerName: 'layer_Basicservicespolygons_3',
-            pane: 'pane_Basicservicespolygons_3',
-            onEachFeature: pop_Basicservicespolygons_3,
-            style: style_Basicservicespolygons_3_0,
+            dataVar: 'json_Urbanexpansion20172024_1',
+            layerName: 'layer_Urbanexpansion20172024_1',
+            pane: 'pane_Urbanexpansion20172024_1',
+            onEachFeature: pop_Urbanexpansion20172024_1,
+            style: style_Urbanexpansion20172024_1_0,
         });
-        bounds_group.addLayer(layer_Basicservicespolygons_3);
-        map.addLayer(layer_Basicservicespolygons_3);
-        function pop_Basicservicespoints_4(feature, layer) {
+        bounds_group.addLayer(layer_Urbanexpansion20172024_1);
+        function pop_Educationandhealthcarecoveragegaps_2(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     for (var i in e.target._eventParents) {
@@ -295,7 +519,52 @@
                 },
                 mouseover: highlightFeature,
             });
-            var popupContent = publicPopup(feature, [["name", "Name"], ["amenity", "Type"], ["operator:type", "Operator type"], ["@id", "OSM ID"]]);
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Grid cell ID</th>\
+                        <td>' + (feature.properties['grid_id'] !== null ? autolinker.link(String(feature.properties['grid_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mean distance to education facilities (m)</th>\
+                        <td class="visible-with-data" id="edu_mean_m">' + (feature.properties['edu_mean_m'] !== null ? formatPopupNumber(feature.properties['edu_mean_m']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mean distance to healthcare facilities (m)</th>\
+                        <td class="visible-with-data" id="health_mean_m">' + (feature.properties['health_mean_m'] !== null ? formatPopupNumber(feature.properties['health_mean_m']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Education coverage gap (ha)</th>\
+                        <td class="visible-with-data" id="edu_gap_ha">' + (feature.properties['edu_gap_ha'] !== null ? formatPopupNumber(feature.properties['edu_gap_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Education coverage gap (%)</th>\
+                        <td class="visible-with-data" id="edu_gap_pct">' + (feature.properties['edu_gap_pct'] !== null ? formatPopupNumber(feature.properties['edu_gap_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Healthcare coverage gap (ha)</th>\
+                        <td class="visible-with-data" id="health_gap_ha">' + (feature.properties['health_gap_ha'] !== null ? formatPopupNumber(feature.properties['health_gap_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Healthcare coverage gap (%)</th>\
+                        <td class="visible-with-data" id="health_gap_pct">' + (feature.properties['health_gap_pct'] !== null ? formatPopupNumber(feature.properties['health_gap_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area beyond both service proximity thresholds (ha)</th>\
+                        <td class="visible-with-data" id="both_gap_ha">' + (feature.properties['both_gap_ha'] !== null ? formatPopupNumber(feature.properties['both_gap_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area beyond both service proximity thresholds (%)</th>\
+                        <td class="visible-with-data" id="both_gap_pct">' + (feature.properties['both_gap_pct'] !== null ? formatPopupNumber(feature.properties['both_gap_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area beyond at least one service proximity threshold (ha)</th>\
+                        <td class="visible-with-data" id="either_gap_ha">' + (feature.properties['either_gap_ha'] !== null ? formatPopupNumber(feature.properties['either_gap_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Area beyond at least one service proximity threshold (%)</th>\
+                        <td class="visible-with-data" id="either_gap_pct">' + (feature.properties['either_gap_pct'] !== null ? formatPopupNumber(feature.properties['either_gap_pct']) : '') + '</td>\
+                    </tr>\
+                </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
 				addClassToPopupIfMedia(content, e.popup);
@@ -303,48 +572,552 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Basicservicespoints_4_0() {
-            return {
-                pane: 'pane_Basicservicespoints_4',
-                radius: 4.0,
+        function style_Educationandhealthcarecoveragegaps_2_0(feature) {
+            if (feature.properties['either_gap_pct'] == null) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1,
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(255,158,23,1.0)',
+                fillColor: '#D9D9D9',
                 interactive: true,
             }
+            }
+            if (feature.properties['either_gap_pct'] >= 0.000000 && feature.properties['either_gap_pct'] <= 20.000000 ) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,245,240,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['either_gap_pct'] >= 20.000000 && feature.properties['either_gap_pct'] <= 40.000000 ) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(252,190,165,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['either_gap_pct'] >= 40.000000 && feature.properties['either_gap_pct'] <= 60.000000 ) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(251,112,80,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['either_gap_pct'] >= 60.000000 && feature.properties['either_gap_pct'] <= 80.000000 ) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(211,32,32,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['either_gap_pct'] >= 80.000000 && feature.properties['either_gap_pct'] <= 100.000000 ) {
+                return {
+                pane: 'pane_Educationandhealthcarecoveragegaps_2',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(103,0,13,1.0)',
+                interactive: true,
+            }
+            }
         }
-        map.createPane('pane_Basicservicespoints_4');
-        map.getPane('pane_Basicservicespoints_4').style.zIndex = 404;
-        map.getPane('pane_Basicservicespoints_4').style['mix-blend-mode'] = 'normal';
-        var layer_Basicservicespoints_4 = new L.geoJson(json_Basicservicespoints_4, {
+        map.createPane('pane_Educationandhealthcarecoveragegaps_2');
+        map.getPane('pane_Educationandhealthcarecoveragegaps_2').style.zIndex = 402;
+        map.getPane('pane_Educationandhealthcarecoveragegaps_2').style['mix-blend-mode'] = 'normal';
+        var layer_Educationandhealthcarecoveragegaps_2 = new L.geoJson(json_Educationandhealthcarecoveragegaps_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Basicservicespoints_4',
-            layerName: 'layer_Basicservicespoints_4',
-            pane: 'pane_Basicservicespoints_4',
-            onEachFeature: pop_Basicservicespoints_4,
+            dataVar: 'json_Educationandhealthcarecoveragegaps_2',
+            layerName: 'layer_Educationandhealthcarecoveragegaps_2',
+            pane: 'pane_Educationandhealthcarecoveragegaps_2',
+            onEachFeature: pop_Educationandhealthcarecoveragegaps_2,
+            style: style_Educationandhealthcarecoveragegaps_2_0,
+        });
+        bounds_group.addLayer(layer_Educationandhealthcarecoveragegaps_2);
+        function pop_Mappedgreenspacecoverage_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Grid cell ID</th>\
+                        <td>' + (feature.properties['grid_id'] !== null ? autolinker.link(String(feature.properties['grid_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mapped green-space area (ha)</th>\
+                        <td class="visible-with-data" id="green_ha">' + (feature.properties['green_ha'] !== null ? formatPopupNumber(feature.properties['green_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mapped green-space coverage (%)</th>\
+                        <td class="visible-with-data" id="green_pct">' + (feature.properties['green_pct'] !== null ? formatPopupNumber(feature.properties['green_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mapped private green-space area (ha)</th>\
+                        <td class="visible-with-data" id="private_green_ha">' + (feature.properties['private_green_ha'] !== null ? formatPopupNumber(feature.properties['private_green_ha']) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Mappedgreenspacecoverage_3_0(feature) {
+            if (feature.properties['green_pct'] >= 0.000000 && feature.properties['green_pct'] <= 0.000000 ) {
+                return {
+                pane: 'pane_Mappedgreenspacecoverage_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(247,252,245,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['green_pct'] >= 0.000000 && feature.properties['green_pct'] <= 1.000000 ) {
+                return {
+                pane: 'pane_Mappedgreenspacecoverage_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(201,234,194,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['green_pct'] >= 1.000000 && feature.properties['green_pct'] <= 5.000000 ) {
+                return {
+                pane: 'pane_Mappedgreenspacecoverage_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(123,199,124,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['green_pct'] >= 5.000000 && feature.properties['green_pct'] <= 10.000000 ) {
+                return {
+                pane: 'pane_Mappedgreenspacecoverage_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(42,146,75,1.0)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['green_pct'] >= 10.000000 && feature.properties['green_pct'] <= 13.830000 ) {
+                return {
+                pane: 'pane_Mappedgreenspacecoverage_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,68,27,1.0)',
+                interactive: true,
+            }
+            }
+        }
+        map.createPane('pane_Mappedgreenspacecoverage_3');
+        map.getPane('pane_Mappedgreenspacecoverage_3').style.zIndex = 403;
+        map.getPane('pane_Mappedgreenspacecoverage_3').style['mix-blend-mode'] = 'normal';
+        var layer_Mappedgreenspacecoverage_3 = new L.geoJson(json_Mappedgreenspacecoverage_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Mappedgreenspacecoverage_3',
+            layerName: 'layer_Mappedgreenspacecoverage_3',
+            pane: 'pane_Mappedgreenspacecoverage_3',
+            onEachFeature: pop_Mappedgreenspacecoverage_3,
+            style: style_Mappedgreenspacecoverage_3_0,
+        });
+        bounds_group.addLayer(layer_Mappedgreenspacecoverage_3);
+        function pop_Basicserviceinvestmentpriorities_4(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Grid cell ID</th>\
+                        <td class="visible-with-data" id="grid_id">' + (feature.properties['grid_id'] !== null ? autolinker.link(String(feature.properties['grid_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Newly built-up area (ha)</th>\
+                        <td class="visible-with-data" id="new_ha">' + (feature.properties['new_ha'] !== null ? formatPopupNumber(feature.properties['new_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Built-up area in 2017 (ha)</th>\
+                        <td class="visible-with-data" id="built17_ha">' + (feature.properties['built17_ha'] !== null ? formatPopupNumber(feature.properties['built17_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Built-up area in 2024 (ha)</th>\
+                        <td class="visible-with-data" id="built24_ha">' + (feature.properties['built24_ha'] !== null ? formatPopupNumber(feature.properties['built24_ha']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Newly built-up area (%)</th>\
+                        <td class="visible-with-data" id="new_pct">' + (feature.properties['new_pct'] !== null ? formatPopupNumber(feature.properties['new_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mean distance to education facilities (m)</th>\
+                        <td class="visible-with-data" id="edu_mean_m">' + (feature.properties['edu_mean_m'] !== null ? formatPopupNumber(feature.properties['edu_mean_m']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mean distance to healthcare facilities (m)</th>\
+                        <td class="visible-with-data" id="health_mean_m">' + (feature.properties['health_mean_m'] !== null ? formatPopupNumber(feature.properties['health_mean_m']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Education coverage gap (%)</th>\
+                        <td class="visible-with-data" id="edu_gap_pct">' + (feature.properties['edu_gap_pct'] !== null ? formatPopupNumber(feature.properties['edu_gap_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Healthcare coverage gap (%)</th>\
+                        <td class="visible-with-data" id="health_gap_pct">' + (feature.properties['health_gap_pct'] !== null ? formatPopupNumber(feature.properties['health_gap_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Mapped green-space coverage (%)</th>\
+                        <td class="visible-with-data" id="green_pct">' + (feature.properties['green_pct'] !== null ? formatPopupNumber(feature.properties['green_pct']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Investment priority score</th>\
+                        <td class="visible-with-data" id="priority_score">' + (feature.properties['priority_score'] !== null ? formatPopupNumber(feature.properties['priority_score']) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Investment priority rank</th>\
+                        <td class="visible-with-data" id="priority_rank">' + (feature.properties['priority_rank'] !== null ? autolinker.link(String(feature.properties['priority_rank']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Investment priority category</th>\
+                        <td>' + ({"1 | Zero gap": "No calculated gap", "2 | >0 to 20": "Very low", "3 | >20 to 40": "Low", "4 | >40 to 60": "Moderate", "5 | >60 to 80": "High", "6 | >80 to 100": "Very high"}[feature.properties['priority_band']] || 'Not classified') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Basicserviceinvestmentpriorities_4_0(feature) {
+            switch(String(feature.properties['priority_band'])) {
+                case '1 | Zero gap':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(134,180,154,0.75)',
+                interactive: true,
+            }
+                    break;
+                case '2 | >0 to 20':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(254,229,181,0.75)',
+                interactive: true,
+            }
+                    break;
+                case '3 | >20 to 40':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(248,182,106,0.75)',
+                interactive: true,
+            }
+                    break;
+                case '4 | >40 to 60':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(233,129,66,0.75)',
+                interactive: true,
+            }
+                    break;
+                case '5 | >60 to 80':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(211,75,48,0.75)',
+                interactive: true,
+            }
+                    break;
+                case '6 | >80 to 100':
+                    return {
+                pane: 'pane_Basicserviceinvestmentpriorities_4',
+                opacity: 1,
+                color: 'rgba(35,35,35,0.75)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(140,24,37,0.75)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Basicserviceinvestmentpriorities_4');
+        map.getPane('pane_Basicserviceinvestmentpriorities_4').style.zIndex = 404;
+        map.getPane('pane_Basicserviceinvestmentpriorities_4').style['mix-blend-mode'] = 'normal';
+        var layer_Basicserviceinvestmentpriorities_4 = new L.geoJson(json_Basicserviceinvestmentpriorities_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Basicserviceinvestmentpriorities_4',
+            layerName: 'layer_Basicserviceinvestmentpriorities_4',
+            pane: 'pane_Basicserviceinvestmentpriorities_4',
+            onEachFeature: pop_Basicserviceinvestmentpriorities_4,
+            style: style_Basicserviceinvestmentpriorities_4_0,
+        });
+        bounds_group.addLayer(layer_Basicserviceinvestmentpriorities_4);
+        map.addLayer(layer_Basicserviceinvestmentpriorities_4);
+        function pop_Educationandhealthcarefacilities_5(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Access conditions</th>\
+                        <td class="visible-with-data" id="access">' + (feature.properties['access'] !== null ? autolinker.link(String(feature.properties['access']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">District or neighbourhood</th>\
+                        <td class="visible-with-data" id="addr:district">' + (feature.properties['addr:district'] !== null ? autolinker.link(String(feature.properties['addr:district']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Facility type</th>\
+                        <td class="visible-with-data" id="amenity">' + (feature.properties['amenity'] !== null ? autolinker.link(String(feature.properties['amenity']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Education service type</th>\
+                        <td class="visible-with-data" id="education">' + (feature.properties['education'] !== null ? autolinker.link(String(feature.properties['education']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Emergency services</th>\
+                        <td class="visible-with-data" id="emergency">' + (feature.properties['emergency'] !== null ? autolinker.link(String(feature.properties['emergency']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Healthcare service type</th>\
+                        <td class="visible-with-data" id="healthcare">' + (feature.properties['healthcare'] !== null ? autolinker.link(String(feature.properties['healthcare']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Medical specialisation</th>\
+                        <td class="visible-with-data" id="healthcare:speciality">' + (feature.properties['healthcare:speciality'] !== null ? autolinker.link(String(feature.properties['healthcare:speciality']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Education level (ISCED code)</th>\
+                        <td class="visible-with-data" id="isced:level">' + (feature.properties['isced:level'] !== null ? autolinker.link(String(feature.properties['isced:level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Facility name</th>\
+                        <td class="visible-with-data" id="name">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Facility operator</th>\
+                        <td class="visible-with-data" id="operator">' + (feature.properties['operator'] !== null ? autolinker.link(String(feature.properties['operator']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Operator category</th>\
+                        <td class="visible-with-data" id="operator:type">' + (feature.properties['operator:type'] !== null ? autolinker.link(String(feature.properties['operator:type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Wheelchair accessibility</th>\
+                        <td class="visible-with-data" id="wheelchair">' + (feature.properties['wheelchair'] !== null ? autolinker.link(String(feature.properties['wheelchair']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Service category</th>\
+                        <td>' + (feature.properties['service_group'] !== null ? autolinker.link(String(feature.properties['service_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Educationandhealthcarefacilities_5_0(feature) {
+            switch(String(feature.properties['service_group'])) {
+                case 'Education':
+                    return {
+                pane: 'pane_Educationandhealthcarefacilities_5',
+                radius: 5.0,
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(33,102,172,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Healthcare':
+                    return {
+                pane: 'pane_Educationandhealthcarefacilities_5',
+                shape: 'square',
+                radius: 5.0,
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(118,42,131,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Educationandhealthcarefacilities_5');
+        map.getPane('pane_Educationandhealthcarefacilities_5').style.zIndex = 405;
+        map.getPane('pane_Educationandhealthcarefacilities_5').style['mix-blend-mode'] = 'normal';
+        var layer_Educationandhealthcarefacilities_5 = new L.geoJson(json_Educationandhealthcarefacilities_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Educationandhealthcarefacilities_5',
+            layerName: 'layer_Educationandhealthcarefacilities_5',
+            pane: 'pane_Educationandhealthcarefacilities_5',
+            onEachFeature: pop_Educationandhealthcarefacilities_5,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Basicservicespoints_4_0(feature));
+                return L.shapeMarker(latlng, style_Educationandhealthcarefacilities_5_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Basicservicespoints_4);
-        map.addLayer(layer_Basicservicespoints_4);
+        bounds_group.addLayer(layer_Educationandhealthcarefacilities_5);
         var overlaysTree = [
-            {label: '<img src="legend/Basicservicespoints_4.png" /> Basic services (points)', layer: layer_Basicservicespoints_4},
-            {label: '<img src="legend/Basicservicespolygons_3.png" /> Basic services (polygons)', layer: layer_Basicservicespolygons_3},
-            {label: '<img src="legend/Greenspaces_2.png" /> Green spaces', layer: layer_Greenspaces_2},
-            {label: "Land cover 2024", layer: layer_Niamey_LandCover_2024_1},
-            {label: "Land cover 2017", layer: layer_Niamey_LandCover_2017_0},]
+            {label: '<span class="map-layer-name">Education and healthcare facilities</span><table class="map-layer-legend"><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarefacilities_5_Education0.png" /></td><td>Education</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarefacilities_5_Healthcare1.png" /></td><td>Healthcare</td></tr></table>', layer: layer_Educationandhealthcarefacilities_5},
+            {label: '<span class="map-layer-name">Basic service investment priorities</span><table class="map-layer-legend"><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_Nocalculatedgap0.png" /></td><td>No calculated gap</td></tr><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_Verylow1.png" /></td><td>Very low</td></tr><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_Low2.png" /></td><td>Low</td></tr><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_Moderate3.png" /></td><td>Moderate</td></tr><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_High4.png" /></td><td>High</td></tr><tr><td style="text-align: center;"><img src="legend/Basicserviceinvestmentpriorities_4_Veryhigh5.png" /></td><td>Very high</td></tr></table>', layer: layer_Basicserviceinvestmentpriorities_4},
+            {label: '<span class="map-layer-name">Mapped green-space coverage (%)</span><table class="map-layer-legend"><tr><td style="text-align: center;"><img src="legend/Mappedgreenspacecoverage_3_000.png" /></td><td>0 - 0</td></tr><tr><td style="text-align: center;"><img src="legend/Mappedgreenspacecoverage_3_011.png" /></td><td>0 - 1</td></tr><tr><td style="text-align: center;"><img src="legend/Mappedgreenspacecoverage_3_152.png" /></td><td>1 - 5</td></tr><tr><td style="text-align: center;"><img src="legend/Mappedgreenspacecoverage_3_5103.png" /></td><td>5 - 10</td></tr><tr><td style="text-align: center;"><img src="legend/Mappedgreenspacecoverage_3_101384.png" /></td><td>10 - 13.83</td></tr></table>', layer: layer_Mappedgreenspacecoverage_3},
+            {label: '<span class="map-layer-name">Education and healthcare coverage gaps</span><table class="map-layer-legend"><tr><td style="text-align: center;"><span style="display:inline-block;width:14px;height:14px;background:#D9D9D9;border:1px solid #232323;vertical-align:middle;"></span></td><td>Not assessed (no urban expansion)</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarecoveragegaps_2_0200.png" /></td><td>0 - 20%</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarecoveragegaps_2_20401.png" /></td><td>&gt;20 - 40%</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarecoveragegaps_2_40602.png" /></td><td>&gt;40 - 60%</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarecoveragegaps_2_60803.png" /></td><td>&gt;60 - 80%</td></tr><tr><td style="text-align: center;"><img src="legend/Educationandhealthcarecoveragegaps_2_801004.png" /></td><td>&gt;80 - 100%</td></tr></table>', layer: layer_Educationandhealthcarecoveragegaps_2},
+            {label: '<span class="map-layer-name">Urban expansion (2017–2024)</span><table class="map-layer-legend"><tr><td style="text-align: center;"><img src="legend/Urbanexpansion20172024_1_0200.png" /></td><td>0 - 20</td></tr><tr><td style="text-align: center;"><img src="legend/Urbanexpansion20172024_1_20401.png" /></td><td>20 - 40</td></tr><tr><td style="text-align: center;"><img src="legend/Urbanexpansion20172024_1_40602.png" /></td><td>40 - 60</td></tr><tr><td style="text-align: center;"><img src="legend/Urbanexpansion20172024_1_60803.png" /></td><td>60 - 80</td></tr><tr><td style="text-align: center;"><img src="legend/Urbanexpansion20172024_1_801004.png" /></td><td>80 - 100</td></tr></table>', layer: layer_Urbanexpansion20172024_1},
+            {label: '<span class="map-layer-name">OpenStreetMap</span>', layer: layer_OpenStreetMap_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -352,65 +1125,26 @@
             //openedSymbol: '&#8863; &#x1f5c1;',
             //collapseAll: 'Collapse all',
             //expandAll: 'Expand all',
-            collapsed: false, 
+            collapsed: true,
         });
         lay.addTo(map);
-		document.addEventListener("DOMContentLoaded", function() {
-            // set new Layers List height which considers toggle icon
-            function newLayersListHeight() {
-                var layerScrollbarElement = document.querySelector('.leaflet-control-layers-scrollbar');
-                if (layerScrollbarElement) {
-                    var layersListElement = document.querySelector('.leaflet-control-layers-list');
-                    var originalHeight = layersListElement.style.height 
-                        || window.getComputedStyle(layersListElement).height;
-                    var newHeight = parseFloat(originalHeight) - 50;
-                    layersListElement.style.height = newHeight + 'px';
-                }
-            }
-            var isLayersListExpanded = true;
-            var controlLayersElement = document.querySelector('.leaflet-control-layers');
-            var toggleLayerControl = document.querySelector('.leaflet-control-layers-toggle');
-            // toggle Collapsed/Expanded and apply new Layers List height
-            toggleLayerControl.addEventListener('click', function() {
-                if (isLayersListExpanded) {
-                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
-                } else {
-                    controlLayersElement.classList.add('leaflet-control-layers-expanded');
-                }
-                isLayersListExpanded = !isLayersListExpanded;
-                newLayersListHeight()
-            });	
-			// apply new Layers List height if toggle layerstree
-			if (controlLayersElement) {
-				controlLayersElement.addEventListener('click', function(event) {
-					var toggleLayerHeaderPointer = event.target.closest('.leaflet-layerstree-header-pointer span');
-					if (toggleLayerHeaderPointer) {
-						newLayersListHeight();
-					}
-				});
-			}
-            // Collapsed/Expanded at Start to apply new height
-            setTimeout(function() {
-                toggleLayerControl.click();
-            }, 10);
-            setTimeout(function() {
-                toggleLayerControl.click();
-            }, 10);
-            // Collapsed touch/small screen
-            var isSmallScreen = window.innerWidth < 650;
-            if (isSmallScreen) {
-                setTimeout(function() {
-                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
-                    isLayersListExpanded = !isLayersListExpanded;
-                }, 500);
-            }  
-        });       
+        var methodologyControl = new L.Control({position: 'bottomright'});
+        methodologyControl.onAdd = function () {
+            var button = L.DomUtil.create('button', 'methodology-button');
+            button.type = 'button';
+            button.textContent = 'Methodology';
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-controls', 'methodology-dialog');
+            L.DomEvent.disableClickPropagation(button);
+            L.DomEvent.disableScrollPropagation(button);
+            button.addEventListener('click', function () {
+                document.getElementById('methodology-dialog').showModal();
+            });
+            return button;
+        };
+        methodologyControl.addTo(map);
+
         setBounds();
-        L.ImageOverlay.include({
-            getBounds: function () {
-                return this._bounds;
-            }
-        });
         </script>        
         <script src="./custom_code/custom.js"></script>
     </body>

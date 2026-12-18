@@ -1,11 +1,79 @@
-Niamey, Niger — preliminary web map
+Basic service investment priorities in Niamey (Niger)
 
-Land cover 2017 and 2024: Impact Observatory / Esri annual land cover. Clipped to a study window and rendered as PNGs for display. CC BY 4.0 (as confirmed in the project data check).
+By Badarou Imini
+Production date: 17 December 2026
+
+1. LUCL
+
+Dataset: 10m Annual Land Use Land Cover (9-class).
+Producers: Impact Observatory, Microsoft and Esri.
+Source imagery: Sentinel-2.
+Spatial resolution: 10 metres.
+Reference years: 2017 and 2024.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+The original raster datasets were clipped to the analytical window around Niamey and processed to quantify built-up expansion. The results were aggregated into 1 km grid cells for analysis and interactive visualisation.
+
+Dataset documentation:
+https://registry.opendata.aws/io-lulc/
+
+Additional documentation:
 https://docs.planet.com/data/public-data/other-datasets/impact-observatory-lulc-map/
+
+Licence:
 https://creativecommons.org/licenses/by/4.0/
 
-OpenStreetMap contributors: mapped education and healthcare facilities and green spaces. ODbL 1.0. Public derivative retains selected attributes only; counts are mapped features, not unique or verified operational facilities.
+2. Education, healthcare and green space
+
+Source: © OpenStreetMap contributors.
+Extraction tool: Overpass Turbo.
+Extraction period: December 2026.
+Licence: Open Database License 1.0 (ODbL 1.0).
+
+The data were processed to identify mapped education and healthcare facilities as well as parks and gardens. Facility polygons were represented as points for interactive display. One permit-restricted military hospital was excluded from the proximity analysis and the displayed facility dataset.
+
+The published facility layer contains 1,017 records (900 education records and 117 healthcare records). These are mapped records, not independently verified operational facilities.
+
+Copyright and attribution:
 https://www.openstreetmap.org/copyright
+
+Licence:
 https://opendatacommons.org/licenses/odbl/1-0/
 
-The public copy is for visualisation, not analysis. Preserve the original qgis2web export for Local Update; regenerate a public copy after updates.
+3. Derived data
+
+The interactive map contains five analytical layers:
+
+- Basic service investment priorities: 365 grid cells.
+- Mapped green-space coverage: 832 grid cells.
+- Education and healthcare coverage gaps: 832 grid cells.
+- Urban expansion (2017–2024): 832 grid cells.
+- Education and healthcare facilities: 1,017 spatial records.
+
+4. Basemap
+
+Source: © OpenStreetMap contributors.
+Tile service: OpenStreetMap standard raster tiles.
+
+Tile usage policy:
+https://operations.osmfoundation.org/policies/tiles/
+
+5. Data quality and interpretation
+
+The analytical window covers 832 km² around Niamey and does not correspond to an official administrative boundary.
+
+Service proximity is measured using straight-line distances, with thresholds of 1,000 metres for education and 2,000 metres for healthcare.
+
+The analysis does not account for actual travel routes, travel times, population demand, service capacity or affordability. OpenStreetMap completeness, facility operating status and public accessibility needs local verification.
+
+Mapped green-space coverage represents mapped parks and gardens, not all urban vegetation.
+
+The land-cover reference years and OpenStreetMap extraction date differ.
+
+The results are intended to support preliminary investment screening and field assessment.
+
+Public interactive map:
+https://iminib.github.io/niamey-urban-expansion/
+
+Project repository:
+https://github.com/iminib/niamey-urban-expansion
