@@ -57,7 +57,7 @@
             .project-heading h2 { font-size: 15px; }
             .project-message-panel .project-message { font-size: 12px; }
             .project-message-panel { max-width: calc(100vw - 30px); max-height: 28vh; }
-            .leaflet-bottom.leaflet-left { bottom: 32px; }
+            .leaflet-bottom.leaflet-left { bottom: 76px; }
         }
 
         .methodology-button {
@@ -76,8 +76,10 @@
             width: 600px;
             max-width: calc(100vw - 32px);
             max-height: 85vh;
-            overflow: auto;
-            padding: 22px;
+            max-height: 85dvh;
+            overflow: hidden;
+            padding: 0;
+            --inset: 22px;
             border: 1px solid #ccc;
             border-radius: 8px;
             box-shadow: 0 8px 35px rgba(0,0,0,.3);
@@ -86,19 +88,36 @@
             font: 14px/1.5 Arial, Helvetica, sans-serif;
         }
         #methodology-dialog::backdrop { background: rgba(0,0,0,.35); }
-        #methodology-dialog h2 { font-size: 20px; margin: 0 0 12px; }
-        #methodology-dialog h3 { font-size: 15px; margin: 18px 0 5px; }
-        #methodology-dialog p { margin: 0 0 10px; }
-        #methodology-dialog ul { padding-left: 20px; margin: 6px 0 12px; }
-        #methodology-dialog li { margin-bottom: 5px; }
-        #methodology-dialog a { color: #2166ac; }
-        #methodology-dialog .methodology-close {
-            float: right; margin: 0 0 6px 10px; border: 1px solid #bbb;
-            border-radius: 4px; padding: 6px 10px; background: #fff; cursor: pointer;
+        #methodology-dialog[open] { display: flex; flex-direction: column; }
+        #methodology-dialog header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: var(--inset) var(--inset) 12px;
         }
+        #methodology-dialog h2 { font-size: 20px; margin: 0; }
+        #methodology-dialog .methodology-body {
+            padding: 0 var(--inset) var(--inset);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            overflow-wrap: anywhere;
+            outline-offset: -3px;
+        }
+        #methodology-dialog p { margin: 0 0 12px; }
+        #methodology-dialog p:last-child { margin: 0; }
+        #methodology-dialog a {
+            color: #165b93 !important;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        #methodology-dialog .methodology-close {
+            border: 1px solid #aaa;
+            border-radius: 4px; padding: 7px 11px; background: #fff; cursor: pointer;
+        }
+        #methodology-dialog .methodology-close:hover { background: #f0f0f0; }
         @media (max-width: 600px) {
-            .leaflet-bottom.leaflet-left { bottom: 76px; }
-            #methodology-dialog { padding: 16px; }
+            #methodology-dialog { --inset: 16px; }
         }
         .project-heading .cartographer-credit {
             margin: 5px 0 0;
@@ -157,29 +176,41 @@
             .leaflet-control-layers-expanded { width: 290px; }
             .leaflet-control-layers-expanded .leaflet-control-layers-list { max-height: 55vh; }
         }
+        /* Compact the controls when a phone is turned sideways. */
+        @media (orientation: landscape) and (min-width: 480px) and (max-height: 440px) {
+            .leaflet-bottom.leaflet-left { bottom: 0; }
+            .leaflet-top.leaflet-left .leaflet-control-zoom { display: flex; }
+            .leaflet-control-zoom a.leaflet-control-zoom-in {
+                border-radius: 2px 0 0 2px;
+                border-bottom: 0;
+                border-right: 1px solid #ccc;
+            }
+            .leaflet-control-zoom a.leaflet-control-zoom-out { border-radius: 0 2px 2px 0; }
+            .leaflet-top.leaflet-left .leaflet-control-measure { clear: none; }
+            .project-heading, .project-message-panel { padding: 7px 10px; }
+            .project-heading h2 { font-size: 15px; }
+            .project-message-panel {
+                max-width: calc(100vw - 155px);
+                max-height: 36vh;
+            }
+            .project-message-panel .project-message { font-size: 12px; line-height: 1.35; }
+        }
         </style>
-        <title>Northern and eastern Niamey emerge as priorities for basic service investment</title>
+        <title>Expanding areas of Niamey: prioritization for basic service investment</title>
     </head>
     <body>
         <div id="map">
         </div>
 
         <dialog id="methodology-dialog" aria-labelledby="methodology-title">
-            <form method="dialog"><button type="submit" class="methodology-close" autofocus>Close</button></form>
-            <h2 id="methodology-title">Methodology and data sources</h2>
-            <h3>Study area and period</h3>
-            <p>Built-up change is assessed between 2017 and 2024 within a fixed 832 km² analytical window around Niamey. The window is divided into 832 grid cells of 1 km × 1 km. It differs from the official administrative boundary.</p>
-            <h3>Service proximity and priority score</h3>
-            <p>Newly built-up land is identified from 10 m land-cover pixels. Straight-line distances from the centres of newly built-up pixels to the nearest eligible education and healthcare facilities are assessed against thresholds of 1,000 m and 2,000 m, respectively. Permit-restricted facilities were excluded.</p>
-            <p>The priority score multiplies the percentage of the cell that became built-up by the mean of the education and healthcare gap shares of that new built-up area (50% weight each, expressed as fractions). Higher scores indicate greater expansion combined with larger mapped service gaps. The 365 cells with expansion are ranked, with equal scores retaining tied ranks. The 467 cells without expansion are not assessed.</p>
-            <p>Mapped green-space coverage measures the share of each cell occupied by mapped parks and gardens, as a complementary indicator. It is not part of the priority score.</p>
-            <h3>Data sources</h3>
-            <ul>
-                <li>Land cover (2017 and 2024) | Impact Observatory, Microsoft and Esri, Sentinel-2 10 m annual land use/land cover. <a href="https://registry.opendata.aws/io-lulc/" target="_blank" rel="noopener noreferrer">Dataset and licence (CC BY 4.0)</a>.</li>
-                <li>Education, healthcare, parks and gardens | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, extracted in December 2026 using Overpass Turbo. Open Database License (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>).</li>
-            </ul>
-            <h3>Interpretation and limitations</h3>
-            <p>This map supports preliminary field assessment. Straight-line proximity does not measure travel routes, travel time, facility capacity, affordability or population demand. OpenStreetMap coverage, service availability and actual public access may be incomplete. The facility inventory reflects mapping in December 2026 rather than 2024. Mapped parks and gardens do not represent all vegetation or guarantee public access.</p>
+            <header>
+                <h2 id="methodology-title">Methodology</h2>
+                <form method="dialog"><button type="submit" class="methodology-close" autofocus>Close</button></form>
+            </header>
+            <div class="methodology-body" tabindex="0" role="region" aria-labelledby="methodology-title">
+                <p>To carry out the assessment of how close the city’s new development was to basic services, at first the study consisted of identifying where the city had grown, by comparing the 2017 and 2024 land-cover maps. The study area was divided into squares of 1 km² each for (i) consistent comparisons across the city and (ii) integration of different datasets that can be measured within the same geographical units. New development was identified in 365 squares, which were considered for the prioritization. After excluding ineligible facilities (duplicate records, disused or restricted-access facilities), in each square, straight-line distances were measured, from newly built-up land, to the nearest school and to the nearest healthcare facility. Where the nearest school was more than <strong>1 km</strong> away, a gap was flagged in education. For healthcare, it was <strong>2 km</strong>. Squares with more new development beyond these distances ranked higher. Both services counted equally, so land far from both carried twice the weight of the same amount of land far from just one.</p>
+                <p>For additional information (datasets, workflow, results, limitations, etc.), check the repository at <a href="https://github.com/iminib/niamey-urban-expansion" target="_blank" rel="noopener noreferrer">https://github.com/iminib/niamey-urban-expansion</a> and/or the <a href="https://github.com/iminib/niamey-urban-expansion/blob/main/docs/Project%20profile%20card.md" target="_blank" rel="noopener noreferrer">project profile card</a> in the repository.</p>
+            </div>
         </dialog>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -310,7 +341,7 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Northern and eastern Niamey emerge as priorities for basic service investment</h2><p class="cartographer-credit">Cartography by Badarou Imini &middot; 17 December 2026</p>';
+            this._div.innerHTML = '<h2>Expanding areas of Niamey: prioritization for basic service investment</h2><p class="cartographer-credit">By Badarou Imini</p>';
         };
         title.addTo(map);
         var mainMessage = new L.Control({'position':'bottomleft'});
@@ -318,7 +349,7 @@
             this._div = L.DomUtil.create('div', 'project-message-panel');
             L.DomEvent.disableClickPropagation(this._div);
             L.DomEvent.disableScrollPropagation(this._div);
-            this._div.innerHTML = '<p class="project-message">Urban development partners may want to pay attention to education and healthcare facilities in Niamey\'s expanding northern periphery, particularly around Bangou-Tondibia and Goudal Gorou, beyond Tchangarey II, followed by the eastern periphery around Saga Gorou 1 and Saga Gorou 2.</p>';
+            this._div.innerHTML = '<p class="project-message">Emerging priority areas where education and healthcare facilities require attention are: (i) the city’s expanding northern periphery, particularly around Bangou-Tondibia and Goudal Gorou, beyond Tchangarey II, and (ii) the eastern periphery around Saga Gorou 1 and Saga Gorou 2.</p>';
             return this._div;
         };
         L.control.scale({
@@ -354,7 +385,6 @@
             pane: 'pane_OpenStreetMap_0',
             opacity: 1.0,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-            referrerPolicy: 'strict-origin-when-cross-origin',
             minZoom: 10,
             maxZoom: 18,
             minNativeZoom: 0,
@@ -1138,7 +1168,9 @@
             L.DomEvent.disableClickPropagation(button);
             L.DomEvent.disableScrollPropagation(button);
             button.addEventListener('click', function () {
-                document.getElementById('methodology-dialog').showModal();
+                var dialog = document.getElementById('methodology-dialog');
+                dialog.showModal();
+                dialog.querySelector('.methodology-body').scrollTop = 0;
             });
             return button;
         };
